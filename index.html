@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY 19TH BIRTHDAY · 朱晋𦒉</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='54'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 加载动画 -->
+<div class="loader" id="loader">
+  <div class="loader__num" id="loaderNum">0</div>
+  <div class="loader__bar"><span id="loaderBar"></span></div>
+  <div class="loader__label">LOADING OUR 507 DAYS…</div>
+</div>
+
+<!-- 进场遮罩：点击开启音乐 -->
+<div class="entry-gate" id="entryGate">
+  <div class="entry-gate__inner">
+    <div class="entry-gate__small">A BIRTHDAY SURPRISE FOR YOU</div>
+    <div class="entry-gate__title">HAPPY<br><em>19TH</em></div>
+    <div class="entry-gate__album">♪ a little playlist for you</div>
+    <button class="entry-gate__btn" id="entryBtn">点击进入 · 开启音乐 <span>↗</span></button>
+    <div class="entry-gate__hint">建议开启声音，听完整首歌</div>
+  </div>
+</div>
+
+<!-- 音乐控件 -->
+<button class="music-btn" id="musicBtn" aria-label="播放音乐" data-tip="点一下开关音乐">
+  <span class="music-btn__bars"><i></i><i></i><i></i><i></i></span>
+  <span class="music-btn__text">PLAY MUSIC ♪</span>
+</button>
+<!-- 本地音乐：完整曲目，自动随机轮播 -->
+<audio id="bgm" preload="auto"></audio>
+
+<!-- 环境光斑 -->
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+<!-- 主卡片：固定视口的琉璃玻璃卡，内部一屏一屏切换 -->
+<div class="card" id="card">
+  <header class="nav" id="nav">
+    <div class="nav__logo">JIN·19<span class="blink">_</span></div>
+    <nav class="nav__items">
+      <a href="#" class="nav__item" data-nav="home" data-go="0" data-tip="回到封面"><small>01</small><span class="roll"><span>HOME</span><span>HOME</span></span></a>
+      <a href="#" class="nav__item" data-nav="works" data-go="1" data-tip="翻翻我们的数据"><small>02</small><span class="roll"><span>RECORDS</span><span>RECORDS</span></span></a>
+      <a href="#" class="nav__item" data-nav="contacts" data-go="12" data-tip="看我们发过的图片"><small>03</small><span class="roll"><span>PHOTOS</span><span>PHOTOS</span></span></a>
+      <a href="#" class="nav__item" data-nav="about" data-go="13" data-tip="写给 19 岁的你"><small>04</small><span class="roll"><span>ABOUT</span><span>ABOUT</span></span></a>
+    </nav>
+    <div class="nav__date" id="clock">SUN 20 DEC, 16:00</div>
+  </header>
+
+  <div class="progress" id="progress"></div>
+
+  <div class="deck" id="deck">
+
+    <!-- ============ 00 HOME ============ -->
+    <section class="slide slide--hero active" id="home" data-group="home" data-title="HAPPY 19TH BIRTHDAY">
+      <div class="hero__stage">
+        <div class="hero__headline">
+          <div class="hero__kicker">TO MY FAVORITE PERSON · 生日快乐</div>
+          <h1 class="hero__title">
+            <span class="line"><span class="word reveal-word">HAPPY</span></span>
+            <span class="line"><span class="word reveal-word hero__19">19<sup>TH</sup></span></span>
+            <span class="line"><span class="word reveal-word outline">BIRTHDAY</span></span>
+          </h1>
+          <div class="hero__sub">给 你 · 2007.12.27<br><span>愿你永远热烈，永远自由，永远是我们聊天记录里那个爱发捂脸的小孩。</span></div>
+          <div class="hero__count" id="heroCount"><span class="hero__count-dot"></span><span id="heroCountTxt">距离 19 岁生日还有 <b>—</b> 天</span></div>
+        </div>
+
+        <div class="hero__avatar">
+          <div class="avatar-glow"></div>
+          <div class="face is-tappable" id="face" data-tip="点我试试">
+            <div class="face__float">
+              <div class="face__tilt" id="faceTilt">
+                <img src="assets/qdoll_face.png?v=10" alt="你的 Q 版头像" class="face__base" draggable="false">
+                <img src="assets/qdoll_iris.png?v=10" alt="" class="face__iris" id="faceIris" draggable="false">
+              </div>
+            </div>
+          </div>
+          <div class="avatar-badge">点我试试</div>
+          <div class="tag-layer" id="tagLayer" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="hero__foot">
+        <div class="scroll-hint"><span>SCROLL TO EXPLORE</span><div class="scroll-hint__line"></div></div>
+        <div class="hero__stats-mini">
+          <span><b id="miniDays">507</b> 天</span>
+          <span><b id="miniMsgs">10650</b> 条消息</span>
+          <span><b>3</b> 年</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 01 RECORDS 封面 ============ -->
+    <section class="slide" data-group="works" data-title="年度报告 · 我们的聊天记录">
+      <div class="slide__inner records-cover">
+        <div class="section-head">
+          <div class="section-head__no">02 / RECORDS</div>
+          <h2 class="section-head__title">我们的<br><em>聊天记录</em>年度报告</h2>
+          <p class="section-head__desc">从 <span id="dateStart">2025.07.31</span> 到 <span id="dateEnd">2026.12.20</span>，<br>我们把 507 天过成了一整本可以翻的故事。</p>
+        </div>
+        <div class="bignums">
+          <div class="bignum glass" data-count="10650"><div class="bignum__value">0</div><div class="bignum__label">条消息 · MESSAGES</div></div>
+          <div class="bignum glass" data-count="133"><div class="bignum__value">0</div><div class="bignum__label">个聊天日 · DAYS</div></div>
+          <div class="bignum glass" data-count="884"><div class="bignum__value">0</div><div class="bignum__label">个表情包 · STICKERS</div></div>
+          <div class="bignum glass" data-count="15.8" data-decimal="1"><div class="bignum__value">0</div><div class="bignum__label">分钟平均回复 · REPLY</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 02 谁更话痨 ============ -->
+    <section class="slide" data-group="works" data-title="谁更话痨">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">01 — 谁更话痨</div>
+        <div class="panel glass">
+          <div class="talk-ratio">
+            <div class="talk-ratio__row">
+              <span class="talk-ratio__name">我</span>
+              <div class="talk-ratio__bar"><span style="--w:63%"></span></div>
+              <span class="talk-ratio__num" id="selfCount">6675</span>
+            </div>
+            <div class="talk-ratio__row">
+              <span class="talk-ratio__name">你</span>
+              <div class="talk-ratio__bar alt"><span style="--w:37%"></span></div>
+              <span class="talk-ratio__num" id="otherCount">3909</span>
+            </div>
+          </div>
+        </div>
+        <p class="block__note">* 我果然是那个更爱碎碎念的人。但你的每一句，我都认真看了。</p>
+      </div>
+    </section>
+
+    <!-- ============ 03 高频字 ============ -->
+    <section class="slide" data-group="works" data-title="我们用得最多的字">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">02 — 我们用得最多的字 <span class="tap-tag">点任意一个字 · 看我们真的说过的话</span></div>
+        <div class="panel glass">
+          <div class="char-cloud" id="charCloud"></div>
+        </div>
+        <p class="block__note">“要、学、去、得、多”——原来我们的青春里，全是奔跑和赶路。<br><span class="note-tip">↑ 每个字都可以点开，里面是我们真的说过的话</span></p>
+      </div>
+    </section>
+
+    <!-- ============ 04 表情包人格 ============ -->
+    <section class="slide" data-group="works" data-title="表情包人格">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">03 — 表情包人格</div>
+        <div class="panel glass emoji-panel">
+          <div class="uni-head"><span>最常用的 Emoji</span><em class="mini-script">🤔 是我们的灵魂表情</em></div>
+          <div class="uni-cloud" id="uniCloud"></div>
+          <div class="emoji-cols">
+            <div class="emoji-col">
+              <div class="emoji-col__head">我 最常用的微信表情</div>
+              <div class="emoji-col__list" id="emojiSelf"></div>
+            </div>
+            <div class="emoji-col">
+              <div class="emoji-col__head">你 最常用的微信表情</div>
+              <div class="emoji-col__list" id="emojiOther"></div>
+            </div>
+          </div>
+        </div>
+        <p class="block__note">微信自带表情和键盘 Emoji 都算上啦 —— 🤔 68 次，是我们共同的口头禅。<br>你爱「流泪」我爱「睡」，但「捂脸」是我们共同的语言。</p>
+      </div>
+    </section>
+
+    <!-- ============ 05 我们的表情包 ============ -->
+    <section class="slide" data-group="works" data-title="我们的表情包">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">04 — 我们的表情包 <span class="tap-tag">↖ 点一下看大图</span></div>
+        <div class="panel glass sticker-panel">
+          <div class="sticker-top" id="stickerTop"></div>
+          <div class="sticker-meta" id="stickerMeta"></div>
+        </div>
+        <p class="block__note">884 个表情包 · 335 种不重样 —— 发得最多的那张小狗，我们发了 48 次。<br>不说话的时候，就发一张图。</p>
+      </div>
+    </section>
+
+    <!-- ============ 05 聊天时间 ============ -->
+    <section class="slide" data-group="works" data-title="最常在什么时候聊天">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">05 — 我们最常在什么时候聊天</div>
+        <div class="panel glass">
+          <div class="hour-chart" id="hourChart"></div>
+          <div class="time-insight">
+            <div><b>19:00</b><span>最喜欢的聊天时刻</span></div>
+            <div><b>周三</b><span>话最多的一天</span></div>
+            <div><b>180</b><span>条深夜消息（23点后）</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 06 话题 ============ -->
+    <section class="slide" data-group="works" data-title="我们总在聊什么">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">06 — 我们总在聊什么</div>
+        <div class="panel glass">
+          <div class="topic-bars" id="topicBars"></div>
+        </div>
+        <p class="block__note">学习、出门、吃饭、互怼……没什么大事，但每件事都想第一时间告诉你。</p>
+      </div>
+    </section>
+
+    <!-- ============ 07 图片分享 ============ -->
+    <section class="slide" data-group="works" data-title="互相分享的图片">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">07 — 我们互相分享的图片</div>
+        <div class="panel glass">
+          <div class="share-img">
+            <div class="share-img__row">
+              <span class="share-img__who">我发给你的</span>
+              <div class="share-img__bar"><span style="--w:57%"></span></div>
+              <b id="imgSelf">202</b><span class="share-img__unit">张</span>
+            </div>
+            <div class="share-img__row">
+              <span class="share-img__who">你发给我的</span>
+              <div class="share-img__bar alt"><span style="--w:43%"></span></div>
+              <b id="imgOther">151</b><span class="share-img__unit">张</span>
+            </div>
+          </div>
+        </div>
+        <p class="block__note">353 张图片，82 条语音，7 个视频。看到好笑的、好看的，第一反应都是发给你。</p>
+      </div>
+    </section>
+
+    <!-- ============ 08 微数据 ============ -->
+    <section class="slide" data-group="works" data-title="小到不会再注意的事">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">08 — 一些小到不会再注意的事</div>
+        <div class="microstats">
+          <div class="microstat glass"><b>79<span>%</span></b><p>的消息，我在 1 分钟内就回了</p></div>
+          <div class="microstat glass"><b>8<span>天</span></b><p>我们最长连续聊了 8 天没断</p></div>
+          <div class="microstat glass"><b>64<span>次</span></b><p>我拍了拍你（和你的拍一拍）</p></div>
+          <div class="microstat glass"><b>77<span>vs</span>56</b><p>多少个日子是我先找你说话（你先找我的也有 56 次）</p></div>
+          <div class="microstat glass"><b>124<span>vs</span>26</b><p>我说的“哈” vs 你说的“哈”——我笑得更多</p></div>
+          <div class="microstat glass"><b>23:09</b><p>我们聊到最晚的一次，是 2026.11.25</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 09 聊天热力图 ============ -->
+    <section class="slide slide--heat" data-group="works" data-title="我们的 507 天">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">09 — 我们的 507 天 <span class="tap-tag">每一格是一天 · 点一下看那天聊了多少</span></div>
+        <div class="panel glass heat-panel">
+          <div class="heat-months" id="heatMonths" aria-hidden="true"></div>
+          <div class="heat-grid" id="heatGrid"></div>
+          <div class="heat-legend">
+            <span>少</span><i class="heat-swatch l1"></i><i class="heat-swatch l2"></i><i class="heat-swatch l3"></i><i class="heat-swatch l4"></i><span>多</span>
+            <em id="heatSummary"></em>
+          </div>
+        </div>
+        <p class="block__note" id="heatNote">507 天里有 133 天在聊天 —— 最热的那天是 2026.09.06，我们一口气聊了 453 条。</p>
+      </div>
+    </section>
+
+    <!-- ============ 09 金句 ============ -->
+    <section class="slide slide--quotes" data-group="works" data-title="我们说过的最有哲理的话">
+      <div class="slide__inner slide__inner--panel">
+        <div class="block__label">10 — 我们说过的最有哲理的话</div>
+        <div class="quotes" id="quotes"></div>
+      </div>
+    </section>
+
+    <!-- ============ 11 MBTI 侧写 · 荣格八维 ============ -->
+<section class="slide slide--mbti" data-group="works" data-title="聊天记录里的我们 · 荣格八维侧写">
+  <div class="slide__inner slide__inner--panel mbti-file">
+    <div class="mbti-decor" aria-hidden="true">
+      <i class="mbti-sheet mbti-sheet--a"></i>
+      <i class="mbti-sheet mbti-sheet--b"></i>
+      <svg class="mbti-spark mbti-spark--a" viewBox="0 0 40 40"><path d="M20 0c1.4 11 7 16.6 20 20-13 3.4-18.6 9-20 20-1.4-11-7-16.6-20-20C13 16.6 18.6 11 20 0Z"/></svg>
+      <svg class="mbti-spark mbti-spark--b" viewBox="0 0 40 40"><path d="M20 0c1.4 11 7 16.6 20 20-13 3.4-18.6 9-20 20-1.4-11-7-16.6-20-20C13 16.6 18.6 11 20 0Z"/></svg>
+      <svg class="mbti-daisy" viewBox="0 0 64 64">
+        <g stroke="#141a2a" stroke-width="1.5" stroke-linejoin="round">
+          <ellipse cx="32" cy="15" rx="7.2" ry="11" fill="#fff"/>
+          <ellipse cx="32" cy="15" rx="7.2" ry="11" fill="#fff" transform="rotate(60 32 32)"/>
+          <ellipse cx="32" cy="15" rx="7.2" ry="11" fill="#fff" transform="rotate(120 32 32)"/>
+          <ellipse cx="32" cy="15" rx="7.2" ry="11" fill="#fff" transform="rotate(180 32 32)"/>
+          <ellipse cx="32" cy="15" rx="7.2" ry="11" fill="#fff" transform="rotate(240 32 32)"/>
+          <ellipse cx="32" cy="15" rx="7.2" ry="11" fill="#fff" transform="rotate(300 32 32)"/>
+          <circle cx="32" cy="32" r="7.4" fill="#ffd23f"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="block__label">11 — 荣格八维 · 从聊天里读出来的我们 <span class="tap-tag">基于聊天记录分析 · 图个好玩</span></div>
+
+    <div class="mbti-spread">
+      <article class="mbti-dossier mbti-dossier--me">
+        <i class="mbti-tape mbti-tape--me" aria-hidden="true"></i>
+        <header class="mbti-dossier__head">
+          <b>我</b><small>133 天 · 6,675 条消息</small>
+          <span class="mbti-hand">that's me</span>
+        </header>
+        <div class="mbti-mast">
+          <span class="mbti-type">ENFP</span>
+          <span class="mbti-mast__side"><b>点子发射器</b><em>Ne → Fi → Te → Si</em></span>
+        </div>
+        <p class="mbti-dossier__lead">先开口、话多，都不等于 E。E 是注意力先朝外：看到什么都想问一句“为啥”，再顺手想出一万种“要是”。</p>
+        <ol class="mbti-stack" aria-label="我的认知功能栈：Ne 主导、Fi 辅助、Te 第三、Si 劣势">
+          <li class="mbti-fn mbti-fn--dom">
+            <span class="mbti-fn__code"><b>Ne</b><em>主导</em></span>
+            <div class="mbti-fn__body">
+              <p><b>外倾直觉 · 点子雷达</b><span>碰到什么先问一句「为啥」，再顺手抛出一串「要是…」——你问得比我多得多。</span></p>
+              <q>“为啥注入空气可以安乐死啊”</q>
+            </div>
+          </li>
+          <li class="mbti-fn mbti-fn--aux">
+            <span class="mbti-fn__code"><b>Fi</b><em>辅助</em></span>
+            <div class="mbti-fn__body">
+              <p><b>内倾情感 · 自己心里的尺</b><span>判断人和事先问自己“是不是真在意”，不太照别人的想法走。</span></p>
+              <q>“我怕我变了……担心自己说的话跟她们设想的我会说的话不一样”</q>
+            </div>
+          </li>
+          <li class="mbti-fn mbti-fn--ter">
+            <span class="mbti-fn__code"><b>Te</b><em>第三</em></span>
+            <div class="mbti-fn__body">
+              <p><b>外倾思考 · 关键时刻能顶上</b><span>平时散，真没人扛事时会拉表、查路线、算账。</span></p>
+              <q>“我也第一次做计划……总不能没人做计划吧哈哈”</q>
+            </div>
+          </li>
+          <li class="mbti-fn mbti-fn--inf">
+            <span class="mbti-fn__code"><b>Si</b><em>劣势</em></span>
+            <div class="mbti-fn__body">
+              <p><b>内倾感觉 · 对过去很软</b><span>把礼物装进泡沫袋，把高中反复怀念；说好不带手机上床，当晚就认罚 5 块。</span></p>
+              <q>“我会放进泡沫袋里保存的”</q>
+            </div>
+          </li>
+        </ol>
+        <div class="mbti-shadow"><span>阴影四维</span>Ni 对立 · Ti 批判 · Se 捣蛋 · Fe 恶魔</div>
+        <img class="mbti-stk mbti-stk--me" src="assets/stickers/stk11.gif" alt="" aria-hidden="true" loading="lazy">
+      </article>
+
+      <div class="mbti-stamp" aria-hidden="true">
+        <b>NO %</b>
+        <span>八维功能栈<br>不是测评</span>
+      </div>
+
+      <article class="mbti-dossier mbti-dossier--you">
+        <i class="mbti-tape mbti-tape--you" aria-hidden="true"></i>
+        <header class="mbti-dossier__head">
+          <b>你</b><small>133 天 · 3,909 条消息</small>
+          <span class="mbti-hand">that's you</span>
+        </header>
+        <div class="mbti-mast">
+          <span class="mbti-type">ISTJ</span>
+          <span class="mbti-mast__side"><b>踩实每一步的人</b><em>Si → Te → Fi → Ne</em></span>
+        </div>
+        <p class="mbti-dossier__lead">话少、不主动，也不等于 I。你是事情先在心里过一遍、消化好，再拿出确定的那一面。</p>
+        <ol class="mbti-stack" aria-label="你的认知功能栈：Si 主导、Te 辅助、Fi 第三、Ne 劣势">
+          <li class="mbti-fn mbti-fn--dom">
+            <span class="mbti-fn__code"><b>Si</b><em>主导</em></span>
+            <div class="mbti-fn__body">
+              <p><b>内倾感觉 · 经验与顺序感</b><span>信课本、信老师；认定了就一直用，计划被打乱会真的不安。</span></p>
+              <q>“一整个下午都没课……原本计划好的事情都被打乱了”</q>
+            </div>
+          </li>
+          <li class="mbti-fn mbti-fn--aux">
+            <span class="mbti-fn__code"><b>Te</b><em>辅助</em></span>
+            <div class="mbti-fn__body">
+              <p><b>外倾思考 · 遇事先给方案</b><span>给步骤、给备选、给退路；你说「应该」多半是在推测，不是在命令人。</span></p>
+              <q>“那就先不买，等到了珠海再买”</q>
+              <q>“还是得先清楚是想考研还是想保研，这样才有一个方向去前进”</q>
+            </div>
+          </li>
+          <li class="mbti-fn mbti-fn--ter">
+            <span class="mbti-fn__code"><b>Fi</b><em>第三</em></span>
+            <div class="mbti-fn__body">
+              <p><b>内倾情感 · 好恶分明</b><span>按“想成为什么样的人”做选择；难过头一个反应是“说出来可能情绪会更崩溃”，先自己消化。</span></p>
+              <q>“我想考公考编，我不想去医院”</q>
+            </div>
+          </li>
+          <li class="mbti-fn mbti-fn--inf">
+            <span class="mbti-fn__code"><b>Ne</b><em>劣势</em></span>
+            <div class="mbti-fn__body">
+              <p><b>外倾直觉 · 一想就想到最坏</b><span>不爱空想，一假设就是“万一滑档”；对没计划的开放局面没底。</span></p>
+              <q>“换作我，我都不知道如何下手”</q>
+            </div>
+          </li>
+        </ol>
+        <div class="mbti-shadow"><span>阴影四维</span>Se 对立 · Ti 批判 · Fe 捣蛋 · Ni 恶魔</div>
+        <img class="mbti-stk mbti-stk--you" src="assets/stickers/stk33.png" alt="" aria-hidden="true" loading="lazy">
+      </article>
+    </div>
+
+    <p class="mbti-mirror"><b>我们刚好相反</b><span>你是 Si → Te → Fi → Ne，我是 Ne → Fi → Te → Si——四个位置正好倒过来。</span></p>
+    <p class="mbti-fine">基于聊天记录分析：只看你俩怎么说、怎么做，不认任何自测结果。图个好玩。</p>
+  </div>
+</section>
+
+<!-- ============ 10 收尾 ============ -->
+    <section class="slide slide--closing" data-group="works" data-title="2026 · 一起唠嗑 · 默契小测试">
+      <div class="slide__inner">
+        <div class="closing__tag">2 0 2 6 · A YEAR IN CHAT</div>
+        <div class="closing__big">10,650 条消息<br>507 天 · 认识你 1,390 天</div>
+        <div class="closing__sub">一辈子一起唠嗑 ✦ 谢谢你出现在我的聊天记录里</div>
+        <div class="closing__acts">
+          <button class="closing__quiz is-tappable" id="quizEntry" data-tip="6 段真实对话 · 猜猜下一句会怎么回"><span>默契小测试</span><em>6 段真实对话 · 猜猜下一句会怎么回</em><b>开始 →</b></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12 PHOTOS：一个大卡包，点一下拆开 → 滑动翻牌 → 收藏夹 ============ -->
+    <section class="slide slide--photos" data-group="contacts" id="contacts" data-title="我们的图片卡包">
+      <div class="slide__inner photos-layout">
+        <div class="photos-copy">
+          <div class="section-head">
+            <div class="section-head__no">03 / PHOTOS</div>
+            <h2 class="section-head__title">我们的<em>图片卡包</em></h2>
+            <p class="section-head__desc">353 张图片里，我们把最有趣、最好看的 <b><span id="photoTotal">51</span> 张</b> 挑了出来，装进同一个卡包。<br><span class="hint-photo">点一下卡包拆开它 · 打开后左右滑动翻牌，喜欢的可以收进收藏夹</span></p>
+          </div>
+          <div class="photos-actions">
+            <button class="fav-entry is-tappable" id="favEntry" data-tip="打开我的收藏夹">
+              <span class="fav-entry__ico">♥</span>
+              <span class="fav-entry__txt"><b>收藏夹</b><small id="favCount">0 张</small></span>
+              <span class="fav-entry__go">打开</span>
+            </button>
+            <span class="photos-count"><b id="packCount">51</b> 张 · <span id="packMonths">11</span> 个月</span>
+          </div>
+        </div>
+
+        <div class="photos-pack">
+          <button class="bigpack is-tappable" id="bigPack" aria-label="拆开图片卡包">
+            <span class="bigpack__ghost bigpack__ghost--1"></span>
+            <span class="bigpack__ghost bigpack__ghost--2"></span>
+            <span class="bigpack__body">
+              <span class="bigpack__crimp bigpack__crimp--t"></span>
+              <span class="bigpack__head">
+                <span class="bigpack__brand">OUR PHOTOS</span>
+                <span class="bigpack__ed">2025 — 2026</span>
+              </span>
+              <span class="bigpack__fan">
+                <img id="bpImg1" alt="" draggable="false">
+                <img id="bpImg2" alt="" draggable="false">
+                <img id="bpImg3" alt="" draggable="false">
+                <img id="bpImg4" alt="" draggable="false">
+              </span>
+              <span class="bigpack__foot">
+                <span class="bigpack__line">A LITTLE PACK OF <b id="bpCount">51</b> CARDS</span>
+                <span class="bigpack__seal">拆开</span>
+              </span>
+              <span class="bigpack__crimp bigpack__crimp--b"></span>
+              <span class="bigpack__shine"></span>
+              <span class="bigpack__star bigpack__star--1">✦</span>
+              <span class="bigpack__star bigpack__star--2">✦</span>
+              <span class="bigpack__star bigpack__star--3">✦</span>
+            </span>
+            <span class="bigpack__fav" id="bigPackFav" hidden></span>
+          </button>
+          <div class="photos-tap-hint"><span class="photos-tap-hint__line"></span>点一下 · 拆开它</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 12 回忆墙：41 张照片的 ins 风 photo dump ============ -->
+    <section class="slide slide--memories" data-group="contacts" data-title="我们的回忆 · PHOTO DUMP">
+      <div class="slide__inner mem">
+        <div class="mem-scroll" id="memScroll">
+          <header class="mem-head">
+            <div class="mem-ava"><img src="assets/qdoll_face.png?v=10" alt="" draggable="false"></div>
+            <div class="mem-info">
+              <div class="mem-handle"><b>our.memories</b><span class="mem-verified" aria-label="已认证">✦</span><span class="mem-follow">已收藏 ♥</span></div>
+              <p class="mem-bio"><b>我 × 你</b><br>从体育场的看台，走到香港和澳门的街</p>
+            </div>
+          </header>
+          <div class="mem-hl" id="memHl" aria-label="回忆章节"></div>
+          <div class="mem-grid" id="memGrid"></div>
+          <p class="mem-end">— 回忆先翻到这里，以后继续一起拍下去 —</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 13 ABOUT ============ -->
+    <section class="slide slide--about" data-group="about" id="about" data-title="写给 19 岁的你">
+      <div class="slide__inner">
+        <div class="section-head">
+          <div class="section-head__no">04 / ABOUT</div>
+        </div>
+        <div class="about__grid">
+          <div class="about__content glass">
+            <div class="about__lead">致 你：</div>
+            <div class="about__text">
+              <p>十九岁生日快乐。</p>
+              <p>我们从 <b>2023 年 3 月 1 日</b>认识，到今天已经 <b>1,390 天</b>。10650 条消息，133 个认真聊天的日子。从“现在都玩不了4399”到聊考试、聊未来、聊今天又遇到什么好笑的事——我把你当成生活里最稳定的那个出口。</p>
+              <p>谢谢你总是回我，哪怕只是一个捂脸；谢谢你在那些普通的日子里，让“废话”也变得有意义。你不是我的聊天记录里的一串数据，是我这三年的青春本身。</p>
+              <p>新的一岁，愿你想要的都慢慢实现，愿你不那么累，愿你继续保持那个爱笑、爱比耶、有点笨又很可爱的样子。<b>生日快乐，我的朋友。</b></p>
+            </div>
+            <div class="about__sign">
+              <div>HAPPY BIRTHDAY</div>
+              <div class="about__sign-big">TO YOU <span>♥</span></div>
+              <div class="about__sign-sub">2007.12.27 → 2026.12.27 · 19 YEARS OLD</div>
+            </div>
+          </div>
+          <div class="about__big19">19</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 14 OUTRO ============ -->
+    <section class="slide slide--outro" data-group="about" data-title="HAPPY 19TH · 继续一起废话">
+      <div class="slide__inner">
+        <div class="about__years">
+          <div class="year-item glass"><b>1,390</b><span>天相识 · SINCE 2023.3.1</span></div>
+          <div class="year-item glass"><b>507</b><span>天聊天记录</span></div>
+          <div class="year-item glass"><b>∞</b><span>继续一起废话</span></div>
+        </div>
+        <div class="outro__big">HAPPY 19TH <span>♥</span></div>
+        <div class="outro__sub">2007.12.27 → 2026.12.27</div>
+        <footer class="footer">
+          <span>MADE WITH ♥ FOR YOUR 19TH</span>
+          <span>© 2026 · 我们的聊天记录</span>
+          <button class="footer__top is-tappable" id="backHome" data-tip="回到第一屏">BACK TO HOME ↑</button>
+        </footer>
+      </div>
+    </section>
+
+  </div><!-- /deck -->
+
+  <!-- 翻页指示器 -->
+  <div class="pager" id="pager">
+    <div class="pager__num"><span id="pagerCur">01</span><i>/</i><span id="pagerTotal">16</span></div>
+    <div class="pager__hint">SCROLL · ↓ 翻页</div>
+  </div>
+</div><!-- /card -->
+
+<!-- 浮动粒子（仅首页） -->
+<div class="balloons" id="balloons" aria-hidden="true"></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<!-- 高频字例句弹层 -->
+<div class="char-modal" id="charModal">
+  <div class="char-modal__backdrop" data-close></div>
+  <div class="char-modal__box">
+    <button class="char-modal__close" data-close>×</button>
+    <div class="char-modal__head"><span class="char-modal__char" id="modalChar">字</span><div><div class="char-modal__count" id="modalCount"></div><div class="char-modal__sub">我们真的说过这些话 ↓</div></div></div>
+    <div class="char-modal__list" id="modalList"></div>
+  </div>
+</div>
+
+<!-- 大卡包查看器：拆包 → 左右滑动翻牌 → 收藏 -->
+<div class="packview" id="packview" aria-hidden="true">
+  <div class="packview__backdrop" data-pv-close></div>
+  <div class="packview__inner">
+    <div class="packview__top">
+      <div class="packview__title">
+        <span class="packview__y" id="pvYear">OUR PHOTOS · CARD PACK</span>
+        <b id="pvMonth">11</b>
+        <span class="packview__m" id="pvMonthCn">十一月 · 2025</span>
+        <span class="packview__n" id="pvCount">52 张</span>
+      </div>
+      <div class="packview__tools">
+        <button class="pv-btn pv-btn--back is-tappable" id="pvBack" data-tip="回到月份选择"><span>‹</span>全部月份</button>
+        <button class="pv-btn is-tappable" id="pvFav" data-tip="收进收藏夹"><span class="pv-heart">♥</span><span id="pvFavTxt">收藏</span></button>
+        <button class="pv-btn pv-btn--x is-tappable" data-pv-close data-tip="收好卡包" aria-label="关闭">×</button>
+      </div>
+    </div>
+
+    <div class="packview__stage" id="pvStage">
+      <button class="pv-arrow pv-arrow--prev is-tappable" id="pvPrev" data-tip="上一张" aria-label="上一张">‹</button>
+      <div class="pv-deck" id="pvDeck"></div>
+      <button class="pv-arrow pv-arrow--next is-tappable" id="pvNext" data-tip="下一张" aria-label="下一张">›</button>
+      <div class="pv-burst" id="pvBurst" aria-hidden="true">
+        <div class="pv-pack">
+          <span class="pv-pack__body">
+            <span class="pv-pack__crimp pv-pack__crimp--t"></span>
+            <span class="pv-pack__top"><b>OUR</b><i>PHOTOS · 2025 — 2026</i></span>
+            <span class="pv-pack__peek"><img id="pvPackA" alt="" draggable="false"><img id="pvPackB" alt="" draggable="false"><img id="pvPackC" alt="" draggable="false"></span>
+            <span class="pv-pack__bot"><span id="pvPackN">51 张</span><span class="pv-pack__seal">拆开</span></span>
+            <span class="pv-pack__crimp pv-pack__crimp--b"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="packview__months" id="pvMonths" aria-label="按月份选择"></div>
+
+    <div class="packview__foot">
+      <div class="pv-prog"><span id="pvCur">01</span><i>/</i><span id="pvTotal">52</span></div>
+      <div class="pv-date" id="pvDate"></div>
+      <div class="pv-hint" id="pvHint">← 拖动或左右滑动翻牌 →</div>
+    </div>
+  </div>
+</div>
+
+<!-- 默契小测试 -->
+<div class="quiz" id="quiz" aria-hidden="true">
+  <div class="quiz__backdrop" data-quiz-close></div>
+  <div class="quiz__box">
+    <button class="quiz__close is-tappable" data-quiz-close aria-label="关闭">×</button>
+    <div class="quiz__top"><span class="quiz__no" id="quizNo">01 / 06</span><span class="quiz__score" id="quizScore">已答对 0 题</span></div>
+    <div class="quiz__q" id="quizQ"></div>
+    <div class="quiz__opts" id="quizOpts"></div>
+    <div class="quiz__foot"><span class="quiz__fb" id="quizFb"></span><button class="quiz__next is-tappable" id="quizNext" hidden>下一题 →</button></div>
+  </div>
+</div>
+
+<!-- 愿望清单常驻入口（任何一页都能点开） -->
+<button class="wish-fab is-tappable" id="wishFab" data-tip="愿望清单 · 一直都在" aria-label="打开愿望清单">
+  <span class="wish-fab__ico">✦</span>
+  <span class="wish-fab__txt" id="wishFabTxt">愿望清单</span>
+  <b id="wishFabCount" hidden>0</b>
+</button>
+
+<!-- 节日限定：12.25 圣诞树 / 12.27 生日蛋糕 / 1.1 的 2027；平时只开愿望清单 -->
+<div class="wish" id="wish" aria-hidden="true">
+  <div class="wish__backdrop" data-wish-close>
+    <div class="wish__moon" aria-hidden="true"></div>
+    <div class="wish__stars" id="wishStars" aria-hidden="true"></div>
+  </div>
+  <div class="wish__box" role="dialog" aria-modal="true" aria-label="生日蛋糕与愿望清单">
+    <button class="wish__close is-tappable" type="button" data-wish-close aria-label="关闭，直接去浏览" data-tip="叉掉 · 不许愿直接去浏览">×</button>
+    <div class="wish__tabs" role="tablist">
+      <button class="wish__tab is-on" type="button" role="tab" data-wish-tab="cake"><span id="wishTabFest">许愿</span></button>
+      <button class="wish__tab" type="button" role="tab" data-wish-tab="list">愿望清单<i id="wishTabCount">0</i></button>
+    </div>
+
+    <div class="wish__stage">
+      <div class="wish-cake" id="wishCake">
+        <svg viewBox="0 0 360 300" role="img" aria-label="生日蛋糕">
+          <defs>
+            <linearGradient id="wcTier" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef4ff"/><stop offset="1" stop-color="#cfdef5"/></linearGradient>
+            <linearGradient id="wcTier2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dae6fa"/></linearGradient>
+            <linearGradient id="wcPlate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9cdec"/></linearGradient>
+            <linearGradient id="wcNum" gradientUnits="userSpaceOnUse" x1="0" y1="72" x2="0" y2="134"><stop offset="0" stop-color="#8aa6d3"/><stop offset="1" stop-color="#48618f"/></linearGradient>
+            <linearGradient id="wcFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a2b"/><stop offset=".55" stop-color="#ffc44d"/><stop offset="1" stop-color="#fff3c4"/></linearGradient>
+            <radialGradient id="wcFGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe1a0" stop-opacity=".62"/><stop offset=".5" stop-color="#ffca7a" stop-opacity=".22"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+            <radialGradient id="wcGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffdca3" stop-opacity=".55"/><stop offset=".45" stop-color="#ffca85" stop-opacity=".2"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+            <pattern id="wcStripe" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="7" height="7" fill="#ffffff"/><rect width="3.2" height="7" fill="#9fbde6"/></pattern>
+            <filter id="wcSoft" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+          </defs>
+          <circle class="wc-glow" cx="180" cy="122" r="130" fill="url(#wcGlow)"/>
+          <g class="wc-stars">
+            <text class="wc-star" x="46" y="72" font-size="11" fill="#fff6dd" style="--sd:.1s">✦</text>
+            <text class="wc-star" x="318" y="86" font-size="13" fill="#ffe3b0" style="--sd:.9s">✦</text>
+            <text class="wc-star" x="60" y="136" font-size="8" fill="#bcd6ff" style="--sd:1.5s">✦</text>
+            <text class="wc-star" x="302" y="152" font-size="9" fill="#ffffff" style="--sd:.5s">✦</text>
+            <text class="wc-star" x="34" y="196" font-size="6" fill="#ffe3b0" style="--sd:2.1s">✦</text>
+            <text class="wc-star" x="330" y="206" font-size="8" fill="#bcd6ff" style="--sd:1.2s">✦</text>
+            <text class="wc-star" x="104" y="52" font-size="7" fill="#ffffff" style="--sd:1.8s">✦</text>
+            <text class="wc-star" x="262" y="46" font-size="10" fill="#ffe3b0" style="--sd:.3s">✦</text>
+            <text class="wc-star" x="232" y="34" font-size="5" fill="#ffffff" style="--sd:2.4s">✦</text>
+            <text class="wc-star" x="140" y="28" font-size="6" fill="#bcd6ff" style="--sd:.7s">✦</text>
+          </g>
+          <ellipse cx="180" cy="271" rx="122" ry="13" fill="#030814" opacity=".6" filter="url(#wcSoft)"/>
+          <ellipse cx="180" cy="265" rx="130" ry="15.5" fill="url(#wcPlate)"/>
+          <ellipse cx="180" cy="262" rx="130" ry="15" fill="#f4f9ff"/>
+          <path d="M60,198 L60,248 A120,15 0 0 0 300,248 L300,198 Z" fill="url(#wcTier)"/>
+          <ellipse cx="180" cy="198" rx="120" ry="15" fill="#f2f7ff"/>
+          <g fill="#ffffff"><circle cx="66" cy="204.2" r="7.4"/><circle cx="82" cy="208.2" r="7.4"/><circle cx="98" cy="210.5" r="7.4"/><circle cx="114" cy="212.0" r="7.4"/><circle cx="130" cy="213.1" r="7.4"/><circle cx="146" cy="213.9" r="7.4"/><circle cx="162" cy="214.3" r="7.4"/><circle cx="178" cy="214.5" r="7.4"/><circle cx="194" cy="214.4" r="7.4"/><circle cx="210" cy="214.0" r="7.4"/><circle cx="226" cy="213.4" r="7.4"/><circle cx="242" cy="212.3" r="7.4"/><circle cx="258" cy="210.9" r="7.4"/><circle cx="274" cy="208.8" r="7.4"/><circle cx="290" cy="205.5" r="7.4"/><circle cx="82" cy="219.2" r="5.2"/><circle cx="114" cy="223.0" r="5.2"/><circle cx="146" cy="224.9" r="5.2"/><circle cx="178" cy="225.5" r="5.2"/><circle cx="210" cy="225.0" r="5.2"/><circle cx="242" cy="223.3" r="5.2"/><circle cx="274" cy="219.8" r="5.2"/></g>
+          <g fill="#7f9bc9" opacity=".6"><circle cx="84" cy="247" r="2.1"/><circle cx="100" cy="247" r="2.1"/><circle cx="116" cy="247" r="2.1"/><circle cx="132" cy="247" r="2.1"/><circle cx="148" cy="247" r="2.1"/><circle cx="212" cy="247" r="2.1"/><circle cx="228" cy="247" r="2.1"/><circle cx="244" cy="247" r="2.1"/><circle cx="260" cy="247" r="2.1"/><circle cx="276" cy="247" r="2.1"/></g>
+          <path d="M180,258 C175,251.5 166,246.5 166,238.5 C166,231.5 175,229.5 180,236 C185,229.5 194,231.5 194,238.5 C194,246.5 185,251.5 180,258 Z" fill="#f298a8"/>
+          <path d="M100,130 L100,192 A80,11.5 0 0 0 260,192 L260,130 Z" fill="url(#wcTier2)"/>
+          <ellipse cx="180" cy="130" rx="80" ry="11.5" fill="#f2f7ff"/>
+          <g fill="#ffffff"><circle cx="107.0" cy="135.9" r="6.3"/><circle cx="119.2" cy="138.7" r="6.3"/><circle cx="131.3" cy="140.3" r="6.3"/><circle cx="143.5" cy="141.4" r="6.3"/><circle cx="155.7" cy="142.2" r="6.3"/><circle cx="167.8" cy="142.6" r="6.3"/><circle cx="180.0" cy="142.7" r="6.3"/><circle cx="192.2" cy="142.6" r="6.3"/><circle cx="204.3" cy="142.2" r="6.3"/><circle cx="216.5" cy="141.4" r="6.3"/><circle cx="228.7" cy="140.3" r="6.3"/><circle cx="240.8" cy="138.7" r="6.3"/><circle cx="253.0" cy="135.9" r="6.3"/><circle cx="119.2" cy="147.7" r="4.5"/><circle cx="143.5" cy="150.4" r="4.5"/><circle cx="167.8" cy="151.6" r="4.5"/><circle cx="192.2" cy="151.6" r="4.5"/><circle cx="216.5" cy="150.4" r="4.5"/><circle cx="240.8" cy="147.7" r="4.5"/></g>
+          <g fill="#8aa6d2" opacity=".6"><circle cx="120" cy="176" r="1.9"/><circle cx="135" cy="176" r="1.9"/><circle cx="150" cy="176" r="1.9"/><circle cx="165" cy="176" r="1.9"/><circle cx="180" cy="176" r="1.9"/><circle cx="195" cy="176" r="1.9"/><circle cx="210" cy="176" r="1.9"/><circle cx="225" cy="176" r="1.9"/><circle cx="240" cy="176" r="1.9"/></g>
+          <g class="wc-candles">
+            <rect x="119.5" y="96" width="9" height="44" rx="3.5" fill="url(#wcStripe)" stroke="#dbe7fa" stroke-width=".8"/>
+            <rect x="231.5" y="96" width="9" height="44" rx="3.5" fill="url(#wcStripe)" stroke="#dbe7fa" stroke-width=".8"/>
+            <path d="M124,96 L124,90 M236,96 L236,90" stroke="#4a3b2c" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+          </g>
+          <g transform="translate(124,90)"><ellipse class="wc-fglow" cx="0" cy="-12" rx="13" ry="18" fill="url(#wcFGlow)" style="--fd:0s"/><g class="wc-flame" style="--fd:0s"><path d="M0,0 C-5.6,-5 -5.4,-12.5 0,-21 C5.4,-12.5 5.6,-5 0,0 Z" fill="url(#wcFlame)"/><path d="M0,-3 C-2.6,-6.2 -2.5,-10.4 0,-15 C2.5,-10.4 2.6,-6.2 0,-3 Z" fill="#fff8dc" opacity=".92"/></g></g>
+          <g transform="translate(236,90)"><ellipse class="wc-fglow" cx="0" cy="-12" rx="13" ry="18" fill="url(#wcFGlow)" style="--fd:0.35s"/><g class="wc-flame" style="--fd:0.35s"><path d="M0,0 C-5.6,-5 -5.4,-12.5 0,-21 C5.4,-12.5 5.6,-5 0,0 Z" fill="url(#wcFlame)"/><path d="M0,-3 C-2.6,-6.2 -2.5,-10.4 0,-15 C2.5,-10.4 2.6,-6.2 0,-3 Z" fill="#fff8dc" opacity=".92"/></g></g>
+          <g class="wc-numg">
+            <path d="M159,89 L159,82 M202,89 L202,82" stroke="#4a3b2c" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <text class="wc-num" x="159" y="131" text-anchor="middle">1</text>
+            <text class="wc-num" x="202" y="131" text-anchor="middle">9</text>
+          </g>
+          <g transform="translate(159,82)"><ellipse class="wc-fglow" cx="0" cy="-12" rx="13" ry="18" fill="url(#wcFGlow)" style="--fd:0.15s"/><g class="wc-flame" style="--fd:0.15s"><path d="M0,0 C-5.6,-5 -5.4,-12.5 0,-21 C5.4,-12.5 5.6,-5 0,0 Z" fill="url(#wcFlame)"/><path d="M0,-3 C-2.6,-6.2 -2.5,-10.4 0,-15 C2.5,-10.4 2.6,-6.2 0,-3 Z" fill="#fff8dc" opacity=".92"/></g></g>
+          <g transform="translate(202,82)"><ellipse class="wc-fglow" cx="0" cy="-12" rx="13" ry="18" fill="url(#wcFGlow)" style="--fd:0.55s"/><g class="wc-flame" style="--fd:0.55s"><path d="M0,0 C-5.6,-5 -5.4,-12.5 0,-21 C5.4,-12.5 5.6,-5 0,0 Z" fill="url(#wcFlame)"/><path d="M0,-3 C-2.6,-6.2 -2.5,-10.4 0,-15 C2.5,-10.4 2.6,-6.2 0,-3 Z" fill="#fff8dc" opacity=".92"/></g></g>
+        </svg>
+      </div>
+      <div class="wish-xmas" id="wishXmas" aria-hidden="true"></div>
+      <div class="wish-ny" id="wishNY" aria-hidden="true"></div>
+      <div class="wish-cast" id="wishCast" aria-hidden="true">
+        <span class="wish-cast__ring r1"></span>
+        <span class="wish-cast__ring r2"></span>
+        <span class="wish-cast__ring r3"></span>
+        <span class="wish-cast__arc"></span>
+        <span class="wish-cast__orb"></span>
+        <span class="wish-cast__txt" id="wishCastTxt">魔法开始…</span>
+      </div>
+      <div class="wish-tree" id="wishTree" aria-hidden="true"></div>
+    </div>
+
+    <div class="wish__body">
+      <form class="wish__form" id="wishForm" autocomplete="off">
+        <div class="wish__head">
+          <span class="wish__tag" id="wishTag">DEC 27 · HAPPY 19TH BIRTHDAY</span>
+          <h3 class="wish__title" id="wishTitle">今天是你 <em>19</em> 岁的生日</h3>
+          <p class="wish__sub" id="wishSub">对着蛋糕许个愿吧 · 想许多少个都可以</p>
+        </div>
+        <div class="wish__field" id="wishField">
+          <input class="wish__input" id="wishInput" type="text" maxlength="80" placeholder="写下你的生日愿望…" enterkeyhint="done" aria-label="写下你的生日愿望">
+          <button class="wish__go is-tappable" id="wishGo" type="submit"><span>许愿</span><i>✦</i></button>
+        </div>
+        <p class="wish__note" id="wishNote">愿望会挂到许愿柳上 · 一直留在这台设备里</p>
+      </form>
+      <div class="wish__xmasbody" id="wishXmasBody">
+        <span class="wish__tag">DEC 25 · MERRY CHRISTMAS</span>
+        <h3 class="wish__title">圣诞快乐 <em>✦</em></h3>
+        <p class="wish__sub">这棵圣诞树，今晚只为你亮起来</p>
+        <div class="wish__xmasacts">
+          <button class="wish-btn is-tappable" type="button" data-wish-close>去逛逛 →</button>
+        </div>
+      </div>
+      <div class="wish__done" id="wishDone">
+        <div class="wish__done-tag"><span>WISH NO.<b id="wishNo">01</b></span><span class="wish__done-ok" id="wishDoneOk">✦ 已挂上许愿柳</span></div>
+        <p class="wish__done-text" id="wishDoneText"></p>
+        <div class="wish__done-acts">
+          <button class="wish-btn wish-btn--ghost is-tappable" type="button" id="wishAgain">再许一个</button>
+          <button class="wish-btn is-tappable" type="button" id="wishToList">看愿望清单 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wish__listview">
+      <div class="wish__list-head">
+        <div class="wish__list-title"><b>愿望清单</b><span id="wishListSub">还没有许下愿望</span></div>
+        <button class="wish-btn is-tappable" type="button" id="wishAddBtn"><span>＋</span> 再许一个</button>
+      </div>
+      <div class="wish-lists" id="wishList"></div>
+      <div class="wish-list-empty" id="wishEmpty">
+        <span class="wish-list-empty__star">✦</span>
+        <b>还没有愿望</b>
+        <span id="wishEmptyTxt">还没有许下愿望</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 回忆墙：单条回忆查看器（ins 风帖子） -->
+<div class="mpost" id="memPost" aria-hidden="true">
+  <div class="mpost__backdrop" data-mp-close></div>
+  <article class="mpost__card" role="dialog" aria-modal="true" aria-label="一条回忆">
+    <button class="mpost__close is-tappable" type="button" data-mp-close aria-label="关闭">×</button>
+    <header class="mpost__head">
+      <img class="mpost__ava" src="assets/qdoll_face.png?v=10" alt="" draggable="false">
+      <span class="mpost__who"><b>our.memories</b><small id="mpPlace">澳门</small></span>
+      <span class="mpost__more" aria-hidden="true">···</span>
+    </header>
+    <div class="mpost__media">
+      <div class="mpost__track" id="mpTrack"></div>
+      <button class="mpost__nav mpost__nav--prev is-tappable" id="mpPrev" type="button" aria-label="上一张">‹</button>
+      <button class="mpost__nav mpost__nav--next is-tappable" id="mpNext" type="button" aria-label="下一张">›</button>
+      <span class="mpost__count" id="mpCount">1 / 1</span>
+      <span class="mpost__pair" id="mpPair" hidden>配对 · 放在一起</span>
+    </div>
+    <div class="mpost__acts">
+      <button class="mpost__like is-tappable" id="mpLike" type="button" aria-label="喜欢这条回忆" aria-pressed="false"><span>♡</span></button>
+      <span class="mpost__likes" id="mpLikes">点个喜欢</span>
+      <span class="mpost__mini" id="mpDots" aria-hidden="true"></span>
+      <span class="mpost__idx" id="mpIdx"></span>
+    </div>
+    <div class="mpost__body">
+      <p class="mpost__cap" id="mpCap"></p>
+      <p class="mpost__meta" id="mpMeta"></p>
+    </div>
+  </article>
+</div>
+
+<!-- 照片 / 表情包 灯箱 -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox__backdrop" data-lb-close></div>
+  <div class="lightbox__inner">
+    <button class="lightbox__close" data-lb-close aria-label="关闭">×</button>
+    <div class="lightbox__frame glass"><img id="lightboxImg" alt=""></div>
+    <div class="lightbox__cap" id="lightboxCap"></div>
+  </div>
+</div>
+
+<!-- 玩法与快捷键 -->
+<button class="help-btn is-tappable" id="helpBtn" data-tip="玩法与快捷键" aria-label="玩法说明">?</button>
+<div class="help-sheet" id="helpSheet">
+  <div class="help-sheet__t"><b>怎么玩</b><span>HOW TO</span></div>
+  <ul>
+    <li><span>滚轮 / 方向键 / 空格翻页</span><b>↑ ↓ ← →</b></li>
+    <li><span>拆开大卡包 → 先选月份 → 再翻牌</span><b>图片</b></li>
+    <li><span>把喜欢的照片收进收藏夹</span><b>收藏</b></li>
+    <li><span>点高频字看真说过的话；点金句可复制</span><b>字云</b></li>
+    <li><span>热力图一格一天，点一下看那天</span><b>热力图</b></li>
+    <li><span>娃娃头可以点一点</span><b>互动</b></li>
+    <li><span>回忆墙：配对的照片放在同一条回忆，点开看大图</span><b>回忆</b></li>
+    <li><span>最后一页有默契小测试（6 段真实对话）和 MBTI 侧写</span><b>小测</b></li>
+    <li><span>右下角开关背景音乐</span><b>音乐</b></li>
+  </ul>
+</div>
+
+<!-- 小提示气泡 -->
+<div class="toast" id="toast"><span id="toastText"></span></div>
+
+<script src="data.js"></script>
+<script src="media.js"></script>
+<script src="memories.js"></script>
+<script src="char_examples.js"></script>
+<script src="pixel-dust.js"></script>
+<script src="warp.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
